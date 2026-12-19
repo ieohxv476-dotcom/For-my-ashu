@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For My Janu 😘</title>
+<meta name="claude:search" content="A six-page romantic interactive love story for Ayesha with floating hearts, a confession card, teacher tribute cards, a kiss counter, poppable love balloons and a final letter. Looks like a blush pink, rose gold and crimson valentine card. Also called a love letter website.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--blush:#ffdfe6;--rose:#f4b6c2;--gold:#d9a38f;--gold2:#b76e79;--crim:#8c1230;--deep:#4a0a1c;--ink:#3b0a18;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Quicksand',system-ui,sans-serif;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{height:100%;overflow:hidden;background:linear-gradient(160deg,#ffdfe6 0%,#d9738a 40%,#8c1230 78%,#4a0a1c 100%);font-family:var(--sans);color:#fff}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fh{position:absolute;bottom:-40px;animation:rise linear forwards;opacity:.7}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.page{position:absolute;inset:0;padding:max(22px,env(safe-area-inset-top)) 22px 96px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .6s ease,transform .6s ease,visibility 0s .6s;z-index:2}
+.page.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .6s ease}
+.page.out{transform:translateX(-40px)}
+h1,h2{font-family:var(--serif);font-weight:700;line-height:1.1}
+h1{font-size:clamp(40px,12vw,64px);color:#fff;text-shadow:0 0 24px #fff8,0 0 50px #ff4f7a}
+h2{font-size:clamp(30px,8.5vw,42px)}
+p{line-height:1.65}
+.btn{font:600 17px var(--sans);border:0;cursor:pointer;color:#fff;padding:15px 30px;border-radius:40px;background:linear-gradient(135deg,var(--gold2),var(--crim));box-shadow:0 8px 24px #4a0a1c88,inset 0 1px 0 #fff6;transition:transform .2s}
+.btn:active{transform:scale(.95)}
+.btn.big{font-size:20px;padding:18px 38px;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px #ffc2d1,0 8px 24px #4a0a1c88}}
+.ribbon{border-radius:8px 30px 8px 30px;background:linear-gradient(135deg,#ffd7b8,#f4b6c2 50%,#e9879c);color:var(--deep);animation:bounce 1.6s infinite;position:relative}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px) rotate(-2deg)}60%{transform:translateY(0) rotate(2deg)}}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#4a0a1ccc)}
+.back{background:none;border:0;color:#ffe3ea;font:600 14px var(--sans);opacity:.7;padding:10px;cursor:pointer}
+.back.hide{visibility:hidden}
+.dots{display:flex;gap:7px}.dots i{width:7px;height:7px;border-radius:50%;background:#fff5;transition:.3s}.dots i.a{background:#fff;width:20px;border-radius:5px}
+#snd{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:6;background:#4a0a1c66;border:1px solid #fff4;color:#fff;border-radius:20px;padding:8px 14px;font:600 13px var(--sans);cursor:pointer}
+.sub{max-width:330px;margin:16px 0 30px;font-size:18px;color:#fff0f3}
+/* p1 */
+.hero{position:relative;padding:50px 20px}
+.hero:before{content:"";position:absolute;inset:-60px -40px;background:radial-gradient(circle,#fff9 0%,#ff9fb855 40%,transparent 70%);z-index:-1;animation:pulse 3s ease-in-out infinite}
+.orb{position:absolute;font-size:28px;animation:pulse 2.6s ease-in-out infinite;filter:drop-shadow(0 0 10px #fff)}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.8}}
+/* p2 */
+.conf{background:#fff1f4ee;color:var(--ink);border-radius:26px;padding:28px 24px;max-width:360px;border:2px solid var(--gold);box-shadow:0 14px 40px #4a0a1c99}
+.conf h2{color:var(--crim);margin-bottom:14px}
+.conf p{font-size:16.5px;margin-bottom:10px}
+.love{margin-top:18px;padding:20px;border-radius:20px;background:linear-gradient(135deg,#fff,#ffd0dc);box-shadow:0 0 40px #ff3d6e;font:700 28px var(--serif);color:var(--crim);display:none;animation:pop .7s}
+.love.show{display:block}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+/* p3 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:370px;width:100%;margin:16px 0}
+.card{background:linear-gradient(150deg,#fff3,#fff1);border:1px solid #fff5;backdrop-filter:blur(6px);border-radius:18px;padding:14px;text-align:left;font-size:14.5px}
+.card b{display:block;font:700 20px var(--serif);margin-bottom:4px;color:#ffe9d6}
+.card.w{grid-column:span 2;background:linear-gradient(135deg,#d9a38f99,#8c123099)}
+.card.t{border-radius:30px 6px 30px 6px}
+.hl{font:italic 700 27px var(--serif);color:#fff;text-shadow:0 0 18px #ff7a9c;margin-bottom:20px}
+/* p4 */
+.stage{font:italic 500 clamp(21px,6vw,27px)/1.5 var(--serif);max-width:340px}
+.stage span{display:block;margin:9px 0;opacity:0;animation:fin 1s forwards}
+.stage em{font-weight:700;color:#ffe3a8}
+@keyframes fin{to{opacity:1}}
+.kiss{margin:22px 0 4px;font-size:18px}
+.cnt{font:600 15px var(--sans);margin-top:10px;color:#ffe3ea}
+.fl{position:fixed;z-index:4;font-size:34px;pointer-events:none;animation:rise2 1.8s ease-out forwards}
+@keyframes rise2{to{transform:translate(var(--dx),-70vh) scale(1.6);opacity:0}}
+/* p5 */
+#bstage{position:relative;width:100%;max-width:400px;height:56vh;min-height:300px}
+.bal{position:absolute;width:74px;height:92px;border-radius:50% 50% 48% 48%/45% 45% 55% 55%;cursor:pointer;border:0;animation:fl 4s ease-in-out infinite;box-shadow:inset -10px -12px 20px #0003,inset 8px 8px 14px #fff7,0 6px 16px #4a0a1c55}
+.bal:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:46px;background:#fffa}
+.bal:before{content:"";position:absolute;left:50%;bottom:-4px;margin-left:-5px;border:6px solid transparent;border-bottom-color:inherit}
+@keyframes fl{50%{transform:translateY(-16px) rotate(3deg)}}
+.sp{position:absolute;pointer-events:none;font-size:18px;animation:sp .8s ease-out forwards}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
+#note{min-height:64px;font:700 26px var(--serif);color:#fff;text-shadow:0 0 16px #ff4f7a;margin-top:6px}
+#prog{font-size:15px;margin:4px 0 10px;color:#ffe3ea}
+/* p6 */
+.letter{background:linear-gradient(#fff8ef,#ffe9ee);color:var(--ink);max-width:360px;padding:30px 24px;border-radius:6px;box-shadow:0 14px 44px #4a0a1caa;border-top:6px solid var(--gold2);text-align:left}
+.letter h2{color:var(--crim);text-align:center;margin-bottom:12px}
+.letter p{font:500 18px/1.6 var(--serif);margin-bottom:10px}
+.letter .sg{text-align:right;font-style:italic;font-weight:700;color:var(--crim)}
+.memo{font-size:14px;margin:16px 0 14px;color:#ffe3ea;max-width:300px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+<button id="snd" aria-pressed="false">🔕 Chimes off</button>
+
+<section class="page on">
+  <div class="hero">
+    <span class="orb" style="top:0;left:6%">💖</span><span class="orb" style="top:8%;right:4%;animation-delay:.6s">💗</span>
+    <span class="orb" style="bottom:2%;left:0;animation-delay:1.2s">💕</span><span class="orb" style="bottom:6%;right:8%;animation-delay:1.8s">💞</span>
+    <h1>For My Baby 😘</h1>
+  </div>
+  <p class="sub">Ayesha, meri Janu, mera dil sirf tumhara intezaar karta tha. Neeche tap karo aur mere dil mein aa jao.</p>
+  <button class="btn big next">Open My Heart →</button>
+</section>
+
+<section class="page">
+  <div class="conf">
+    <h2>Ayesha, tum meri jaan ho</h2>
+    <p>Kuch jazbaat itne gehre hote hain ke alfaaz chhote pad jaate hain, aur tumhare liye mera pyaar bhi aisa hi hai. Jab bhi bolne lagta hoon, dil lafzon se aage nikal jata hai.</p>
+    <p>Tumhari ek muskurahat ke liye main duniya ke har toofan se guzar jaoon. Tumhari khushi ke liye apni jaan bhi qurbaan kar doon, aur phir bhi khud ko khush-naseeb samjhoon.</p>
+    <p>Tum meri dua ho, mera sukoon ho, meri sab se pyari insaan ho. Bas ek din tumhari awaaz mein sunna chahta hoon: “I love you too, Baby.”</p>
+    <button class="btn" id="hear">Hear My Heart 💓</button>
+    <div class="love" id="love">I Love You, Ayesha ❤️</div>
+  </div>
+  <button class="btn next" style="margin-top:22px">Next Page →</button>
+</section>
+
+<section class="page">
+  <h2>Ayesha ki khubiyan</h2>
+  <p class="sub" style="margin:10px 0 0">Ayesha, tum kitni achi, pyari aur khaas ladki ho. Tum jaisi ladki zindagi mein bas ek baar milti hai.</p>
+  <div class="grid">
+    <div class="card"><b>Saaf dil</b>Tumhari narmi khamoshi se har dil bhar deti hai.</div>
+    <div class="card"><b>Khaas rooh</b>Sab ke liye naram, aur zaroorat par bohot mazboot.</div>
+    <div class="card w t"><b>Meri pyari teacher 👩‍🏫</b>Aap sab ko padhati ho, par hum ne to aap ko dil de diya hai. Dimaagh ko sabr se sikhati ho, aur bina koshish ke dil chura leti ho.</div>
+    <div class="card t"><b>Har sabaq</b>Aapka har lesson ek chhoti si love story ban jata hai.</div>
+    <div class="card t"><b>Best teacher</b>Aapke students khush-naseeb hain, aur main un se bhi zyada.</div>
+  </div>
+  <div class="hl">Hum ne to aap ko dil de diya hai. 💝</div>
+  <button class="btn ribbon next">Next Page 🎀</button>
+</section>
+
+<section class="page">
+  <div class="stage">
+    <span style="animation-delay:.3s">Jaan, tumhari aankhein do khamosh chaand hain, aur main roz un mein kho jata hoon.</span>
+    <span style="animation-delay:1.3s">Baby, tumhari awaaz woh narm si dhun hai jo mere dil ko zubaani yaad hai.</span>
+    <span style="animation-delay:2.3s">Tumhari muskurahat meri andheri raat ka chiraagh hai, <em>Janu</em>.</span>
+    <span style="animation-delay:3.3s">Aur jab tum paas hoti ho, Jaan, to waqt bhi thehar kar tumhein dekhta reh jata hai.</span>
+  </div>
+  <div class="kiss"><button class="btn" id="kiss">Send a Kiss 😘</button>
+  <div class="cnt" id="kc">Kisses bheje: 0</div></div>
+  <button class="btn next" style="margin-top:14px">Next Page →</button>
+</section>
+
+<section class="page">
+  <h2>Balloons phodo, pyaar paao</h2>
+  <div id="prog">6 mein se 0 love notes mile</div>
+  <div id="bstage"></div>
+  <div id="note">Kisi balloon ko tap karo 🎈</div>
+  <button class="btn next" id="last" disabled style="opacity:.5">One Last Surprise →</button>
+</section>
+
+<section class="page">
+  <div class="letter">
+    <h2>Meri Ayesha</h2>
+    <p>Janu, Jaan, Baby: main tumhein jo bhi kahoon, matlab hamesha meri poori duniya hota hai.</p>
+    <p>Main tum se be-intehaa pyaar karta hoon, shor wale lamhon mein bhi aur khamoshi mein bhi. Tum meri best teacher, mera sukoon aur mera hamesha ho.</p>
+    <p>Wada karta hoon ke tumhara haath thaame rakhoon ga, tumhari muskurahat ki hifazat karoon ga, aur har din sirf tumhein chunoon ga.</p>
+    <p class="sg">Hamesha tumhara, poore dil se ❤️</p>
+  </div>
+  <div class="memo">📸 Is page ka screenshot le lo, taake ye yaad hamesha tumhare saath rahe.</div>
+  <button class="btn" id="replay">Replay Our Story ↺</button>
+</section>
+
+<div class="bar"><button class="back hide" id="back">← Back</button><div class="dots" id="dots"></div><span style="width:56px"></span></div>
+
+<script>
+const pages=[...document.querySelectorAll('.page')],dots=document.getElementById('dots'),fx=document.getElementById('fx');
+pages.forEach(()=>dots.appendChild(document.createElement('i')));
+let cur=0;
+function go(n){
+  if(n===cur||n<0||n>=pages.length)return;
+  const old=pages[cur];old.classList.add('out');old.classList.remove('on');
+  setTimeout(()=>old.classList.remove('out'),650);
+  cur=n;pages[n].classList.add('on');pages[n].scrollTop=0;
+  [...dots.children].forEach((d,i)=>d.classList.toggle('a',i===n));
+  document.getElementById('back').classList.toggle('hide',n===0);
+  if(n===3)pages[3].querySelectorAll('.stage span').forEach(s=>{s.style.animation='none';s.offsetHeight;s.style.animation=''});
+  chime();
+}
+dots.children[0].classList.add('a');
+document.querySelectorAll('.next').forEach(b=>b.onclick=()=>go(cur+1));
+document.getElementById('back').onclick=()=>go(cur-1);
+document.getElementById('replay').onclick=()=>{resetAll();go(0)};
+
+/* floating hearts */
+const hs=['💖','💗','💕','💞','🌸','❤️'];
+setInterval(()=>{
+  const h=document.createElement('span');h.className='fh';h.textContent=hs[Math.random()*hs.length|0];
+  h.style.left=Math.random()*100+'%';h.style.fontSize=12+Math.random()*22+'px';h.style.animationDuration=7+Math.random()*7+'s';
+  fx.appendChild(h);setTimeout(()=>h.remove(),14500);
+},650);
+
+/* sound */
+let ac=null,on=false,tm=null;const sc=[523.25,587.33,659.25,783.99,880,1046.5];
+function tone(f){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+  g.gain.setValueAtTime(0,ac.currentTime);g.gain.linearRampToValueAtTime(.08,ac.currentTime+.05);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+2.2);
+  o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+2.3)}
+function chime(){if(on)tone(sc[Math.random()*sc.length|0])}
+document.getElementById('snd').onclick=e=>{
+  on=!on;e.target.textContent=on?'🔔 Chimes on':'🔕 Chimes off';e.target.setAttribute('aria-pressed',on);
+  if(on){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();}catch(x){}
+    chime();tm=setInterval(chime,3200)}else clearInterval(tm)};
+
+/* page 2 */
+document.getElementById('hear').onclick=()=>{
+  document.getElementById('love').classList.add('show');chime();
+  for(let i=0;i<34;i++){const c=document.createElement('span');c.className='fh';c.textContent=hs[i%6];c.style.left=Math.random()*100+'%';
+    c.style.bottom='auto';c.style.top='-30px';c.style.animation='cf '+(2+Math.random()*2)+'s ease-in forwards';c.style.opacity=1;c.style.fontSize=18+Math.random()*16+'px';
+    fx.appendChild(c);setTimeout(()=>c.remove(),4200)}
+};
+const st=document.createElement('style');st.textContent='@keyframes cf{to{transform:translateY(110vh) rotate(260deg)}}';document.head.appendChild(st);
+
+/* page 4 */
+let kc=0;
+document.getElementById('kiss').onclick=e=>{
+  kc++;document.getElementById('kc').textContent='Kisses bheje: '+kc;chime();
+  const r=e.target.getBoundingClientRect(),em=['😘','💋','💖','😍'];
+  for(let i=0;i<3;i++){const f=document.createElement('span');f.className='fl';f.textContent=em[Math.random()*4|0];
+    f.style.left=r.left+r.width/2-15+(Math.random()*60-30)+'px';f.style.top=r.top+'px';f.style.setProperty('--dx',(Math.random()*120-60)+'px');
+    document.body.appendChild(f);setTimeout(()=>f.remove(),1800)}
+};
+
+/* page 5 */
+const notes=['Ayesha, meri jaan 💖','Best teacher, best baby 🥰','Forever yours 😘','Dil sirf tumhara ❤️','Tum meri duniya ho ✨','Janu, tum mera ghar ho 🏡'];
+const cols=['radial-gradient(circle at 30% 25%,#ffd1dc,#ff4f7a 60%,#b0123f)','radial-gradient(circle at 30% 25%,#ffe3c4,#f0a07a 60%,#b76e79)','radial-gradient(circle at 30% 25%,#fff,#e86a92 55%,#8c1230)','radial-gradient(circle at 30% 25%,#ffe9f0,#d98ab0 60%,#8a3a64)','radial-gradient(circle at 30% 25%,#fff0c2,#e3b36a 60%,#b76e79)','radial-gradient(circle at 30% 25%,#ffc9d6,#ff8aa5 60%,#c4204f)'];
+const pos=[[4,4],[38,0],[70,8],[14,40],[50,36],[74,46]];
+let popped=0;const bs=document.getElementById('bstage');
+function build(){
+  bs.innerHTML='';popped=0;upd();document.getElementById('note').textContent='Kisi balloon ko tap karo 🎈';
+  notes.forEach((n,i)=>{const b=document.createElement('button');b.className='bal';b.setAttribute('aria-label','Balloon '+(i+1));
+    b.style.cssText+=`left:${pos[i][0]}%;top:${pos[i][1]}%;background:${cols[i]};border-bottom-color:#b0123f;animation-delay:${i*.5}s;animation-duration:${3.5+i*.4}s`;
+    b.onclick=()=>{
+      const x=b.offsetLeft+37,y=b.offsetTop+46;b.remove();popped++;upd();chime();
+      document.getElementById('note').textContent=n;
+      for(let k=0;k<10;k++){const s=document.createElement('span');s.className='sp';s.textContent=['✨','💖','⭐'][k%3];s.style.left=x+'px';s.style.top=y+'px';
+        const a=k/10*6.28;s.style.setProperty('--x',Math.cos(a)*60+'px');s.style.setProperty('--y',Math.sin(a)*60+'px');bs.appendChild(s);setTimeout(()=>s.remove(),800)}
+    };bs.appendChild(b)});
+}
+function upd(){
+  document.getElementById('prog').textContent='6 mein se '+popped+' love notes mile';
+  const l=document.getElementById('last');l.disabled=popped<6;l.style.opacity=popped<6?.5:1;
+}
+build();
+function resetAll(){build();kc=0;document.getElementById('kc').textContent='Kisses bheje: 0';document.getElementById('love').classList.remove('show')}
+</script>
+</body>
+</html>
